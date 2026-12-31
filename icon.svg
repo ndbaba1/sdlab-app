@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4">
+  <!-- A box with two ports. As it stands: black, smaller, on a white square, for a browser that cannot switch.
+       A browser that can (not Safari, which draws this and stays light) gets it full size, and white on dark. -->
+  <style>
+    svg { color: #14181D }
+    .mark { transform: translate(4px, 4px) scale(.75) }
+    @supports not (font: -apple-system-body) {
+      .square { display: none }
+      .mark { transform: none }
+      @media (prefers-color-scheme: dark) { svg { color: #FFFFFF } }
+    }
+  </style>
+  <rect class="square" width="32" height="32" rx="6" fill="#FFFFFF" stroke="none"/>
+  <g class="mark"><rect x="8" y="6" width="16" height="20" rx="1.5"/><path d="M0 16H8M24 16H32"/><circle cx="8" cy="16" r="5" fill="currentColor" stroke="none"/><circle cx="24" cy="16" r="5" fill="currentColor" stroke="none"/></g>
+</svg>
